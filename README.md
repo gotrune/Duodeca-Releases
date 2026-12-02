@@ -41,7 +41,7 @@ Vous pouvez flasher le fichier `.bin` ou `.hex` :
 ### 3. Firmware ESP32 (DSP Controller)
 - **Via esptool.py :**
   ```bash
-  python -m esptool --chip esp32 --baud 921600 write_flash 0x10000 Firmware-ESP32-DSP-TFT-vX.Y.Z.bin
+  python -m esptool --chip esp32 --baud 921600 write_flash 0x0 Firmware-ESP32-DSP-TFT-vX.Y.Z.bin
   ```
 - **Ou via tout flasher web ESP32 compatible.**
 
