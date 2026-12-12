@@ -80,9 +80,11 @@ def collect_binaries(base_dir: Path, version: str):
             print(f"[FOUND] PC GUI: {c} -> {dest_name}")
             break
 
-    # 1b. DuodecaControl Android .apk (application native DuodecaControlAndroid)
+    # 1b. DuodecaControl Android .apk : application Flutter depuis la v1.1.6 (l'appli native est archivée).
+    # Gradle ne compile pas sur Z: : l'APK est construit dans la copie C:\Temp\duodeca_flutter_build.
     apk_candidates = [
-        base_dir / "DuodecaControlAndroid" / "app" / "build" / "outputs" / "apk" / "release" / "app-release.apk",
+        Path(r"C:\Temp\duodeca_flutter_build") / "build" / "app" / "outputs" / "flutter-apk" / "app-release.apk",
+        base_dir / "DuodecaControlFlutter" / "build" / "app" / "outputs" / "flutter-apk" / "app-release.apk",
     ]
     for c in apk_candidates:
         if c.is_file():
