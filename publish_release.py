@@ -66,12 +66,9 @@ def collect_binaries(base_dir: Path, version: str):
     staging_dir = Path(__file__).resolve().parent / "staging"
     staging_dir.mkdir(exist_ok=True)
     
-    # 1. DuodecaControl .exe (priorité au build moderne DuodecaControl.exe)
+    # 1. Application Windows : Duodeca V3 (build_exe_v3.bat), sous le même nom public qu'avant
     exe_candidates = [
-        base_dir / "DuodecaControl" / "dist" / "DuodecaControl.exe",
-        base_dir / "DuodecaControl" / "pyinstaller" / "dist" / "DuodecaControl.exe",
-        base_dir / "DuodecaControl" / "pyinstaller" / "dist" / "Gui_IA_Ampli.exe",
-        base_dir / "DuodecaControl" / "Gui_IA_Ampli.exe",
+        base_dir / "Duodeca_V2" / "Python_V3" / "dist" / "Duodeca_V3.exe",
     ]
     for c in exe_candidates:
         if c.is_file():
@@ -108,9 +105,9 @@ def collect_binaries(base_dir: Path, version: str):
     # 3. ESP32 Binaries (TFT + LCD 16x2, image fusionnée 0x0 prête à flasher)
     for variant, label in (("tft", "TFT"), ("lcd2x16", "LCD")):
         build_candidates = [
-            base_dir / "Dsproamp" / "ESP-IDF" / ".pio" / "build" / f"esp32dev_{variant}",
-            Path(r"C:\Temp\dsproamp_esp_idf") / ".pio" / "build" / f"esp32dev_{variant}",
-            base_dir / "Dsproamp" / ".pio" / "build" / f"esp32dev_{variant}",
+            base_dir / "Firmware_V1" / "ESP-IDF" / ".pio" / "build" / f"esp32dev_{variant}",
+            Path(r"C:\Temp\dsproamp_ota_build") / ".pio" / "build" / f"esp32dev_{variant}",
+            base_dir / "Firmware_V1" / ".pio" / "build" / f"esp32dev_{variant}",
         ]
         found_dir = None
         for bdir in build_candidates:
